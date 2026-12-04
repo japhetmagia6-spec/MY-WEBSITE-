@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Japhet | Personal Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+/* PAGE ANIMATION */
+body {
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f0ff;
+    color: #352747;
+}
+
+/* NAVIGATION */
+header {
+    background: #d9c7f5;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #673ab7;
+}
+
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav a {
+    text-decoration: none;
+    color: #352747;
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+    padding: 10px 5px;
+    border-radius: 10px;
+    transition: all 0.4s ease;
+}
+
+nav a:hover {
+    color: white;
+    background: #8050c5;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px #8050c580;
+}
+
+/* DROPDOWN MENU */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #8050c5;
+    min-width: 180px;
+    border-radius: 10px;
+    padding: 8px 0;
+    list-style: none;
+    box-shadow: 0 5px 15px #00000025;
+    z-index: 1001;
+}
+
+.dropdown-content li a {
+    color: white;
+    padding: 12px 15px;
+    font-size: 13px;
+}
+
+.dropdown-content li a:hover {
+    background: #532b8a;
+    color: white;
+}
+
+/* SHOW DROPDOWN WHEN HOVERED */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+/* SECTIONS */
+section {
+    padding: 85px 10%;
+    min-height: 80vh;
+    scroll-margin-top: 65px;
+}
+
+.title {
+    text-align: center;
+    font-size: 35px;
+    color: #7041a6;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 24px;
+    color: #8051b7;
+    margin: 35px 0 20px;
+}
+
+.description {
+    text-align: center;
+    margin-bottom: 35px;
+    line-height: 1.8;
+}
+
+/* HOME */
+#home {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #f5f0ff,
+        #dfcdfb,
+        #c7a9ee
+    );
+}
+
+#home h1 {
+    color: #61349c;
+    font-size: 46px;
+    margin-bottom: 20px;
+}
+
+#home p {
+    font-size: 18px;
+    line-height: 1.9;
+    max-width: 650px;
+}
+
+.profile {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #a77be0;
+    margin-bottom: 25px;
+	animation: float 3s ease-in-out infinite;
+transition: 0.4s;
+}
+
+.profile:hover {
+    box-shadow: 0 0 25px #a77be0;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+.button {
+    display: inline-block;
+    background: #8050c5;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+
+.button {
+    box-shadow: 0 5px 15px #8050c540;
+    transition: all 0.4s ease;
+}
+
+.button:hover {
+    background: #532b8a;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px #8050c580;
+}
+
+/* ABOUT */
+#about {
+    background: #fcfaff;
+}
+
+.about-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: #eee5fc;
+    border-radius: 18px;
+    line-height: 1.9;
+}
+
+.about-box h3 {
+    color: #7041a6;
+    margin-bottom: 10px;
+}
+
+.about-box p {
+    margin-bottom: 25px;
+}
+
+.info {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+/* GALLERY */
+#gallery {
+    background: #f3edfc;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+	align-items: start;
+}
+
+.gallery-item {
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 12px #00000010;
+    transition: 0.3s;
+}
+
+
+.gallery-item {
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 12px #00000010;
+    transition: all 0.4s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 25px #8050c550;
+}
+
+.gallery-item img,
+.gallery-item video {
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+
+.gallery-item img,
+.gallery-item video {
+    width: 100%;
+    height: 220px;
+    object-fit: fill;
+    border-radius: 10px;
+}
+.gallery-item video {
+    display: block;
+    object-fit: contain;
+    background: black;
+}
+
+.gallery-item p {
+    padding: 12px;
+    color: #59456f;
+}
+
+.placeholder {
+    height: 220px;
+    background: #e6d9f8;
+    border: 2px dashed #a17bd0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #7041a6;
+    text-align: center;
+    padding: 15px;
+}
+
+/* ACHIEVEMENTS */
+.achievement {
+    background: white;
+    max-width: 750px;
+    margin: 15px auto;
+    padding: 22px;
+    border-left: 5px solid #8050c5;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.achievement h3 {
+    color: #7041a6;
+}
+
+
+.achievement {
+    transition: all 0.4s ease;
+}
+
+.achievement:hover {
+    transform: translateX(10px);
+    box-shadow: 0 8px 20px #8050c540;
+}
+
+/* CONTACT */
+#contact {
+    background: #fcfaff;
+    text-align: center;
+}
+
+.contact-box {
+    background: #eee5fc;
+    padding: 35px;
+    max-width: 650px;
+    margin: auto;
+    border-radius: 18px;
+    line-height: 2.5;
+}
+
+
+/* CONTACT FORM */
+
+.contact-info {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    line-height: 2.2;
+}
+
+.message-title {
+    color: #7041a6;
+    margin: 25px 0 15px;
+}
+
+.contact-box input,
+.contact-box textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 2px solid #d9c7f5;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.contact-box input:focus,
+.contact-box textarea:focus {
+    border-color: #8050c5;
+}
+
+.contact-box textarea {
+    resize: vertical;
+}
+
+.contact-box button {
+    background: #8050c5;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-box button:hover {
+    background: #532b8a;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+footer {
+    background: #d9c7f5;
+    padding: 25px;
+    text-align: center;
+    line-height: 1.8;
+    color: #49365e;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+    text-decoration: none;
+    color: #352747;
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+    padding: 10px 5px;
+
+    transition: all 0.4s ease;
+}
+
+nav a:hover {
+    color: #ffffff;
+    background: #8050c5;
+    border-radius: 10px;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px #8050c580;
+}
+
+    .dropdown-content {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    #home h1 {
+        font-size: 35px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .about-box {
+        padding: 22px;
+    }
+
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 85px;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="logo">JAPHET E. MAGIA</div>
+
+    <nav>
+        <ul>
+
+            <li>
+                <a href="#home">HOME</a>
+            </li>
+
+            <li>
+                <a href="#about">ABOUT</a>
+            </li>
+
+            <li class="dropdown">
+                <a href="#gallery">GALLERY ▼</a>
+
+                <ul class="dropdown-content">
+
+                    <li>
+                        <a href="#photos">PHOTOS</a>
+                    </li>
+
+                    <li>
+                        <a href="#videos">VIDEOS</a>
+                    </li>
+
+                    <li>
+                        <a href="#achievements">ACHIEVEMENTS</a>
+                    </li>
+
+                </ul>
+            </li>
+
+            <li>
+                <a href="#contact">CONTACT</a>
+            </li>
+
+        </ul>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+
+    <img src="https://drive.google.com/file/d/1FuitTkqUtZroBJkvu4d8wYzZTGtHX--E/view?usp=drive_link" class="profile"
+         alt="Japhet's Profile Picture">
+
+    <h1>HI!!, I'M JAPHET</h1>
+
+    <p>
+        Welcome to my personal website!<br>
+        I am Japhet E. Magia, a 15-year-old
+        student who loves watching TV series,
+        playing basketball/badminton, and enjoying our nature.<br><br>
+
+        This is my personal website where I share
+        my interests, memories, and achievements.
+    </p>
+
+    <a href="#about" class="button">
+        EXPLORE MY WEBSITE
+    </a>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <h2 class="title">ABOUT ME</h2>
+
+    <p class="description">
+        Get to know more about me, my personality,
+        hobbies, and the things I enjoy in life.
+    </p>
+
+    <div class="about-box">
+
+        <h3>WHO AM I?</h3>
+
+        <p>
+            Hello! My name is Japhet E. Magia.
+            I am 15 years old and I'm currently studying
+            at Don Bosco High School Parañaque.
+
+            I enjoy exploring my interests, trying
+            new experiences, and creating memories
+            with the people around me.
+        </p>
+
+        <h3>MY PERSONAL INFORMATIONS</h3>
+
+        <div class="info">
+            <p><b>Full Name:</b> Japhet E. Magia</p>
+            <p><b>Age:</b> 15 years old</p>
+            <p><b>School:</b> Don Bosco High School Parañaque</p>
+            <p><b>Favorite Color:</b> Blue/Yellow</p>
+            <p><b>Favorite Food:</b> Adobo & Biko</p>
+        </div>
+
+        <h3>MY HOBBIES AND INTERESTS</h3>
+
+        <p>
+            • Watching TV series<br>
+            • Playing basketball/badminton<br>
+            • Listening to music<br>
+          
+        </p>
+
+        <h3>MY FAVORITES</h3>
+
+        <p>
+            Favorite Color: Blue🩵/Yellow 💛<br>
+            Favorite Food: Adobo & Biko<br>
+            Favorite Sport: Basketball 🏀 & Badminton 🏸<br>
+            Favorite thing to watch: TV Series 
+        </p>
+
+        <h3>MY PERSONALITY</h3>
+
+        <p>
+            I am someone who enjoys simple things
+            that make life more meaningful and fun
+            such as nature and conversation with my parents.
+            I believe that life is about being patient
+            because not everything is as quick as we
+            think, and I believe that life is
+            meaningless without failing because that's 
+            where we learn.
+        </p>
+
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+
+    <h2 class="title">MY GALLERY</h2>
+
+    <p class="description">
+        A collection of my favorite pictures,
+        videos, experiences, and achievements.
+    </p>
+
+    <!-- PHOTOS -->
+    <h3 class="subtitle" id="photos">MY PHOTOS</h3>
+
+    <div class="gallery-container">
+
+        <div class="gallery-item">
+            <div class="placeholder">
+            <img src="https://drive.google.com/file/d/1FuitTkqUtZroBJkvu4d8wYzZTGtHX--E/view?usp=drive_link" alt="My Favorite Picture">
+            </div>
+            <p>My Favorite Picture</p>
+        </div>
+
+        <div class="gallery-item">
+            <div class="placeholder">
+            <img src="https://drive.google.com/file/d/1g-16wJXfcO73I0YUiYuJRc3xViZhICf2/view?usp=drive_link" alt="My Memories">
+            </div>
+            <p>My Special Memories</p>
+        </div>
+
+        <div class="gallery-item">
+            <div class="placeholder">
+            <img src="https://drive.google.com/file/d/1CO8kYN-dyfEQYlSoS-A47gxFCgf44OmB/view?usp=drive_link" alt="My Special Memories">
+            </div>
+            <p>Unforgettable Moments</p>
+        </div>
+
+        <div class="gallery-item">
+            <div class="placeholder">
+             <img src="https://drive.google.com/file/d/1tL0ATqqVegfT93LCss0o-jgoIpMXwXbJ/view?usp=drive_link" alt="My Favorite Experience">
+            </div>
+            <p>My Favorite Experience</p>
+        </div>
+
+    </div>
+
+    <!-- VIDEOS -->
+    <h3 class="subtitle" id="videos">MY VIDEOS</h3>
+	
+    <div class="gallery-container">
+
+        <div class="gallery-item">
+            <div class="placeholder">
+                <video controls width="100%">
+				<source src="https://drive.google.com/file/d/1ewOnnF8h2QAGzVfIAXCw2m73BbFy5gSr/view?usp=drive_link"
+				type="video/mp4">
+				</video>
+            </div>
+            <p>My Favorite Video</p>
+        </div>
+
+        <div class="gallery-item">
+            <div class="placeholder">
+			<video controls width="100%">
+                <source src="https://drive.google.com/file/d/1hpAYNdRPkazvbAyaqFmi3Rhf8jlNK5NT/view?usp=drive_link"
+				type="video/mp4">
+				</video>
+            </div>
+            <p>Special Moments</p>
+        </div>
+
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    
+<!-- ACHIEVEMENTS -->
+<h3 class="subtitle" id="achievements">MY ACHIEVEMENTS</h3>
+
+<p class="description">
+    Here are some of my certificates, awards,
+    and memorable achievements.
+</p>
+
+<div class="gallery-container">
+
+    <div class="gallery-item">
+        <img src="C:\Users\alyss\Downloads\photo_6305546465308253494_y.jpghttps://drive.google.com/file/d/1iMlJ-FimBaVobxHU1uown2WdYtEOfRpO/view?usp=drive_link" alt="My Academic Achievement">
+        <p>My Academic Achievement🧑‍🎓</p>
+    </div>
+
+    <div class="gallery-item">
+        <img src="https://drive.google.com/file/d/1aAQwOOr_yy24UbSpE9wAobR_sKW24eE6/view?usp=drive_link" alt="My Favorite Achievement">
+        <p>My Favorite Achievement🫶</p>
+    </div>
+
+    <div class="gallery-item">
+        <img src="https://drive.google.com/file/d/1TnTqbntmvVNszwfXXIYG_RA5qM0jKXKq/view?usp=drive_link" alt="My School Achievement">
+        <p>My School Achievement🎓</p>
+    </div>
+
+    <div class="gallery-item">
+        <img src="https://drive.google.com/file/d/1j6CEbfxrTlsSS4VAwgIOnuV76yrQlZEX/view?usp=drive_link" alt="My Science Achievement">
+        <p>My Science Achievement🔍</p>
+    </div>
+
+</div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <h2 class="title">CONTACT ME ☎️</h2>
+
+    <p class="description">
+        Feel free to send me a message!
+        I would love to hear from you.
+    </p>
+
+    <div class="contact-box">
+
+        <h3>LET'S CONNECT GUYS! 🔗</h3>
+
+        <p>
+            Thank you for visiting my personal website.
+            If you want to get in touch or talk with me,
+            you can send me a message below.
+        </p>
+
+        <div class="contact-info">
+
+            <p><b>Name:</b> Japhet E. Magia</p>
+
+<p><b>School:</b> Don Bosco High School Parañaque</p> 
+
+<p><b>Contact Number:</b> 0963-297-6524</p>
+
+        </div>
+
+        <h3 class="message-title">SEND ME A MESSAGE 💬</h3>
+
+        <form action="mailto: japhetmagia6@gmail.com"
+              method="post"
+              enctype="text/plain">
+
+            <input type="text"
+                   name="Name"
+                   placeholder="Your Name"
+                   required>
+
+            <input type="email"
+                   name="Email"
+                   placeholder="Your Email"
+                   required>
+
+            <textarea name="Message"
+                      placeholder="Write your message here..."
+                      rows="5"
+                      required></textarea>
+
+            <button type="submit">SEND MESSAGE 📩</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 JAPHET E. MAGIA</p>
+    <p>MY PERSONAL WEBSITE | Made with love 🩵💛</p>
+</footer>
+
+</body>
+</html>
